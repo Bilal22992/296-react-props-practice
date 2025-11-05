@@ -1,22 +1,28 @@
 import React from "react";
+import Card from "./Card";
+import contacts from "../contacts";
 
 function App() {
+
+  const cards = [];
+for (var i=0; i<contacts.length; i++) { 
+  cards.push(
+    
+    <Card 
+    key={i}
+      name={contacts[i].name}
+      imgURL={contacts[i].imgURL}
+      phone={contacts[i].phone}
+      email={contacts[i].email}
+    /> 
+  )
+   }
+  
   return (
     <div>
       <h1 className="heading">My Contacts</h1>
-      <div className="card">
-        <div className="top">
-          <h2 className="name">Beyonce</h2>
-          <img className="circle-img"
-            src="https://blackhistorywall.files.wordpress.com/2010/02/picture-device-independent-bitmap-119.jpg"
-            alt="avatar_img"
-          />
-        </div>
-        <div className="bottom">
-          <p className="info">+123 456 789</p>
-          <p className="info">b@beyonce.com</p>
-        </div>
-      </div>
+      {cards}
+      
     </div>
   );
 }
